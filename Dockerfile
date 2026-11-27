@@ -26,18 +26,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         nginx-light gettext-base \
     && rm -rf /var/lib/apt/lists/*
 
-# Fail the build, not the session, if a package lacks what the entrypoint
-# depends on (what the gate and the supervisor need is checked by the kit's
-# check-deps.sh, once web/ is in place below):
+# Warn at build if a package lacks what the entrypoint depends on (what the
+# gate and the supervisor need is checked by the kit's check-deps.sh, once
+# web/ is in place below). A warning, not a failed build (plan D-13): an
+# image without them builds, and its sessions fail at start-up.
 #   - Xvnc must listen for RFB on a Unix socket (rfbunixpath). TigerVNC's help
 #     lists its parameters without the leading dash.
 #   - websockify must listen on a Unix socket (--unix-listen).
-RUN set -e; \
-    Xvnc -help 2>&1 | grep -q rfbunixpath \
-        || { echo "Xvnc has no rfbunixpath option" >&2; exit 1; }; \
+RUN Xvnc -help 2>&1 | grep -q rfbunixpath \
+        || echo "[build] WARNING: Xvnc has no rfbunixpath option: sessions will not start" >&2; \
     websockify --help 2>&1 | grep -q -- '--unix-listen' \
-        || { echo "websockify has no --unix-listen option" >&2; exit 1; }; \
-    echo "[build] Xvnc and websockify support what the entrypoint needs"
+        || echo "[build] WARNING: websockify has no --unix-listen option: sessions will not start" >&2; \
+    echo "[build] Xvnc and websockify checked"
 
 WORKDIR /app
 
@@ -87,6 +87,18 @@ COPY entrypoint.sh /app/entrypoint.sh
 # Git only tracks the exec bit, so this is not something the repo can guarantee.
 # The kit's files arrive with their modes set.
 RUN chmod -R a+rX /app && chmod 0755 /app/entrypoint.sh
+
+# No setuid or setgid files (plan S-7). /etc/passwd is group-writable above,
+# and under Docker without no-new-privileges, that plus a setuid `su` is a way
+# to root inside the container; Apptainer mounts the image nosuid anyway. Keep
+# this after the last package install. A default (plan D-13): an image that
+# needs a setuid program may drop it, and gets a warning if any are left;
+# setuid files fail the image's validation, so it is then not offered on
+# shared-account systems.
+RUN find / -xdev -perm /6000 -type f -exec chmod a-s {} + || true; \
+    _left="$(find / -xdev -perm /6000 -type f 2>/dev/null | head -5)"; \
+    if [ -n "$_left" ]; then printf '%s\n' "$_left" >&2; \
+        echo "[build] WARNING: setuid/setgid files remain (above): the image fails its validation" >&2; fi
 
 # /data is a mount point. Make it writable by whoever runs the container, so a
 # run without a bind mount still works for a non-root user.
