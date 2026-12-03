@@ -13,7 +13,7 @@ left them.
 ## Use cases
 
 - Running a graphical program that has no web version and cannot be installed
-  locally — a visualisation tool, an instrument's control software, a licensed
+  locally — a visualization tool, an instrument's control software, a licensed
   application tied to a particular machine.
 - Working with graphical software that needs to sit next to large data on a
   cluster rather than pulling that data across the network.
@@ -39,9 +39,13 @@ users see.
 - **Through a science gateway**, which starts the session and hands you the
   link.
 
-It runs entirely under a normal user account, with no special privileges, which
-is what makes it acceptable on shared systems. Only one network port is
-exposed, and the session is protected by a secret unique to it.
+It runs under an ordinary user account, with no special privileges. Only one
+network port is exposed, and the session is protected by a secret unique to
+it.
+
+On some systems, sessions run under an account shared with other users of the
+portal. Each session is kept apart from the others, but they are not separate
+accounts, so do not use these sessions for sensitive data.
 
 ## Getting started
 
