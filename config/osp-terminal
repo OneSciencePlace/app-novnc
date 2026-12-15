@@ -1,0 +1,10 @@
+#!/bin/sh
+# osp-terminal - a terminal: xfce4-terminal if it is installed, otherwise
+# xterm, in the folder it is started from. The desktop menu's Terminal and
+# the Terminal icon start it from the working directory (fluxbox and PCManFM
+# run there); PCManFM's "Open Current Folder in Terminal" starts it in the
+# folder shown. Arguments are passed on (-e <command>).
+if command -v xfce4-terminal >/dev/null 2>&1; then
+    exec xfce4-terminal --disable-server "$@"
+fi
+exec xterm "$@"

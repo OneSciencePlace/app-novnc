@@ -1,0 +1,7 @@
+# app-novnc's hook folders, read by /app/osp/install.sh (the kit's build
+# tools): <folder in an image's repository> <kind> [<directory in the image>].
+# What each is for: /app/osp/app-novnc.md.
+session.d  hooks
+desktop.d  hooks
+menu.d     files  /etc/X11/fluxbox/menu.d
+icons.d    files

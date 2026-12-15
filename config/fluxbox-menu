@@ -1,0 +1,21 @@
+# fluxbox's menu, shipped by the image; a user's ~/.fluxbox/menu, made on
+# first start, includes this file, so a change here reaches persistent homes
+# too. A click on the desktop's background (left or right), or a right click
+# or Control-click on the toolbar at the bottom, opens it; with PCManFM's
+# desktop, the background is PCManFM's and the toolbar opens this menu.
+#
+# The entries in /etc/X11/fluxbox/menu.d come first, in the order of their
+# names: the programs of an image's start.txt (05-start, made at build) and
+# an image's own (its menu.d folder).
+[begin] (Desktop)
+   [include] (/etc/X11/fluxbox/menu.d)
+   [exec] (Terminal) {osp-terminal}
+   [separator]
+   [exec] (Log out) {end-session}
+   [separator]
+   [submenu] (Window manager)
+      [config] (Configure)
+      [workspaces] (Workspaces)
+      [reconfig] (Reconfigure)
+   [end]
+[end]
