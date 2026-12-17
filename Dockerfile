@@ -2,7 +2,7 @@
 # supervisor) and the build tools (osp/: install.sh, finish-build.sh) come
 # from the kit image, app-kit, rather than copies kept in this repository: a
 # fix to them reaches this image by bumping this line.
-FROM ghcr.io/onescienceplace/app-kit:1.5.1@sha256:c8f58fe41317384813900c408fbd618c2f531c4e1a983405a61f223a226a255a AS kit
+FROM ghcr.io/onescienceplace/app-kit:sha-8d20b55@sha256:952150d50f5ccf7701cb867aaf56e08e0a1e46bb6a7280989358959d6b7839df AS kit
 
 FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
