@@ -51,9 +51,11 @@ for Intel and AMD processors; under emulation it may fail to start.
 - **The desktop menu** opens with a click on the desktop's background, or a
   right click (on a Mac, Control and a click) on the bar at the bottom, which
   stays in view when windows cover the background.
-- **To end the session, log out:** choose **Log out** in the desktop menu, or
-  send Ctrl+Alt+Del from noVNC's side menu (typed on your keyboard, your own
-  computer may catch it first).
+- **The box at the bottom right** shows the session's time left, amber with
+  10 minutes left and red with 2.
+- **To end the session**, choose **End session** in that box, or **Log out**
+  in the desktop menu, or send Ctrl+Alt+Del from noVNC's side menu (typed on
+  your keyboard, your own computer may catch it first).
 - **Save your work in the working directory**, where the terminal opens. The
   home directory is private to the session and starts empty each time.
 
